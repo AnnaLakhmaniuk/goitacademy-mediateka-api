@@ -10,7 +10,7 @@ Mediateka is a REST API where a person keeps a personal list of books, movies, s
 
 - **Account**: register with email and password, log in, log out, see the current user. Login starts a session held in an httpOnly cookie.
 - **Media items**: create, read, update and delete own items. An item has a title, a type (book, movie, series, game), a status (planned, in progress, completed), an optional rating and a completion date.
-- **List**: own items, newest first, paginated, optionally filtered by status.
+- **List**: own items, newest first or by rating, paginated, optionally filtered by status.
 
 ## Business rules
 
@@ -32,7 +32,7 @@ Implemented in code (current behavior, not separately confirmed):
 11. A title is 1 to 100 characters after trimming.
 12. Emails are case-insensitive (stored in lower case) and unique. A password has at least 8 characters.
 13. A session lasts 7 days.
-14. The list is ordered newest first; a page holds 1 to 100 items, 20 by default.
+14. The list is ordered newest first; a page holds 1 to 100 items, 20 by default. On request (`sort=rating`), it is ordered by rating, highest first by default or lowest first (`order=asc`); items without a rating come last, and equal ratings are ordered newest first.
 
 ## Open questions
 
@@ -43,6 +43,6 @@ The product owner has not decided these. Keep the current behavior until they do
 3. When an item leaves `completed`, should its rating and completion date be cleared? Currently yes.
 4. Can a user have two items with the same title and type? Currently yes.
 5. Is 100 characters the right title limit?
-6. Does the list need filtering by type, search by title, or a choice of sort order? Currently only a status filter.
+6. Does the list need filtering by type or search by title? Currently only a status filter. Sort order: decided, the list can be sorted by rating (rule 14).
 7. Should an unknown query parameter be ignored or rejected with 400? Currently ignored.
 8. Are account and session features needed: password change, account deletion, logout from all devices, a different session length?

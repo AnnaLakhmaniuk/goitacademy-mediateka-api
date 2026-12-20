@@ -161,6 +161,114 @@ describe("GET /media", () => {
   });
 });
 
+describe("GET /media sorted by rating", () => {
+  // Created oldest to newest.
+  beforeEach(async () => {
+    const items = [
+      { title: "Unrated old", status: "completed" },
+      { title: "Four old", status: "completed", rating: 4 },
+      { title: "Two", status: "completed", rating: 2 },
+      { title: "Planned", status: "planned" },
+      { title: "Five", status: "completed", rating: 5 },
+      { title: "Four new", status: "completed", rating: 4 },
+      { title: "Unrated new", status: "completed" },
+    ];
+    for (const item of items) {
+      await agent.post("/media").send({ type: "book", ...item });
+    }
+  });
+
+  function titles(res: request.Response): string[] {
+    return (res.body as { items: { title: string }[] }).items.map(
+      (item) => item.title,
+    );
+  }
+
+  it("keeps the newest first order without sort", async () => {
+    const res = await agent.get("/media?order=asc");
+
+    expect(titles(res)).toEqual([
+      "Unrated new",
+      "Four new",
+      "Five",
+      "Planned",
+      "Two",
+      "Four old",
+      "Unrated old",
+    ]);
+  });
+
+  it("sorts highest rating first by default, unrated items last", async () => {
+    const res = await agent.get("/media?sort=rating");
+
+    expect(titles(res)).toEqual([
+      "Five",
+      "Four new",
+      "Four old",
+      "Two",
+      "Unrated new",
+      "Planned",
+      "Unrated old",
+    ]);
+  });
+
+  it("sorts lowest rating first, unrated items still last", async () => {
+    const res = await agent.get("/media?sort=rating&order=asc");
+
+    expect(titles(res)).toEqual([
+      "Two",
+      "Four new",
+      "Four old",
+      "Five",
+      "Unrated new",
+      "Planned",
+      "Unrated old",
+    ]);
+  });
+
+  it("works with the status filter and pagination", async () => {
+    const res = await agent.get(
+      "/media?sort=rating&order=asc&status=completed&page=2&perPage=2",
+    );
+
+    expect(titles(res)).toEqual(["Four old", "Five"]);
+    expect(res.body).toMatchObject({
+      page: 2,
+      perPage: 2,
+      totalItems: 6,
+      totalPages: 3,
+    });
+  });
+
+  it("treats empty sort and order values as absent", async () => {
+    const res = await agent.get("/media?sort=&order=");
+
+    expect(res.status).toBe(200);
+    expect(titles(res)[0]).toBe("Unrated new");
+  });
+
+  it("rejects an unknown sort value", async () => {
+    const res = await agent.get("/media?sort=title");
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty("errors.sort");
+  });
+
+  it("rejects an unknown order value", async () => {
+    const res = await agent.get("/media?sort=rating&order=up");
+
+    expect(res.status).toBe(400);
+    expect(res.body).toHaveProperty("errors.order");
+  });
+
+  it("ignores an unknown query parameter", async () => {
+    const res = await agent.get("/media?sort=rating&foo=bar");
+
+    expect(res.status).toBe(200);
+    expect(titles(res)[0]).toBe("Five");
+  });
+});
+
 describe("another user's items", () => {
   beforeEach(async () => {
     const otherAgent = request.agent(app);

@@ -28,8 +28,16 @@ export const updateMediaSchema = z
     when: (payload) => payload.issues.length === 0,
   });
 
+// An empty query value, such as `?sort=`, counts as an absent parameter.
+function emptyAsAbsent<T extends z.ZodType>(schema: T) {
+  return z.preprocess((value) => (value === "" ? undefined : value), schema);
+}
+
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  sort: emptyAsAbsent(z.enum(["rating"]).optional()),
+  // Used only with `sort`; without it the list stays newest first.
+  order: emptyAsAbsent(z.enum(["asc", "desc"]).optional()),
   page: z.coerce.number().int().min(1).default(1),
   perPage: z.coerce.number().int().min(1).max(100).default(20),
 });
@@ -39,6 +47,8 @@ export const mediaIdParamsSchema = z.object({
 });
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
+export type ListSortValue = NonNullable<ListMediaQuery["sort"]>;
+export type SortOrderValue = NonNullable<ListMediaQuery["order"]>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;
 export type UpdateMediaInput = z.infer<typeof updateMediaSchema>;
 export type ListMediaQuery = z.infer<typeof listMediaQuerySchema>;

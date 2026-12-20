@@ -31,12 +31,18 @@ Done when:
 - Any change to the rating rules: a rating is an integer from 1 to 5, and only completed items have one (`PRD.md`, rules 3 and 4).
 - A decision on unknown query parameters (`PRD.md`, open question 7): they stay ignored.
 
+## Decisions
+
+The user decided these on 2026-12-21:
+
+- Query parameters: `sort=rating` turns rating sort on; `order=asc` or `order=desc` chooses the direction (`desc` by default).
+- `order` without `sort=rating` is ignored: the list stays newest first. An unknown `order` value still answers 400.
+- An empty value (`?sort=`, `?order=`) counts as an absent parameter.
+- The response does not state which sort and direction were applied.
+- `PRD.md` records the answer in rule 14 and open question 6, in the same change as the code.
+
 ## Open questions
 
-The user has not decided these:
+The user has not decided this:
 
 1. What else is out of scope? The user declined to list it. Candidates: sort by other fields (title, completion date, type), sort by several fields at once, filter by type (a separate roadmap task).
-2. Can the client choose the direction without rating sort, for example to get the default list oldest first? If not, does a direction alone answer 400 or get ignored?
-3. Does an empty sort or direction value (for example `?sort=`) count as unknown and answer 400?
-4. Should the response state which sort and direction were applied?
-5. `PRD.md` open question 6 asks whether the list needs a choice of sort order. Should `PRD.md` record this task's answer, and when?

@@ -127,9 +127,9 @@ paths:
       tags: [media]
       summary: List own media items
       description: >-
-        Returns one page of the current user's items, newest first. An unknown
-        query parameter is ignored (current behavior; may change: open
-        question in PRD).
+        Returns one page of the current user's items, newest first unless
+        `sort` is given. An unknown query parameter is ignored (current
+        behavior; may change: open question in PRD).
       operationId: listMedia
       parameters:
         - name: status
@@ -137,6 +137,26 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: sort
+          in: query
+          description: >-
+            `rating` orders items by rating in the direction of `order`. Items
+            without a rating come last in both directions. Items with the same
+            rating, and the items without a rating, are ordered newest first.
+            An empty value counts as absent.
+          schema:
+            type: string
+            enum: [rating]
+        - name: order
+          in: query
+          description: >-
+            Direction of the rating sort: `desc` is highest rating first, `asc`
+            is lowest rating first. Ignored without `sort`. An empty value
+            counts as absent.
+          schema:
+            type: string
+            enum: [asc, desc]
+            default: desc
         - name: page
           in: query
           description: Page number. A page after the last one has no items.
