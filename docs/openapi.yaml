@@ -137,6 +137,13 @@ paths:
           description: Return only items with this status.
           schema:
             $ref: "#/components/schemas/MediaStatus"
+        - name: type
+          in: query
+          description: >-
+            Return only items of this type. Values are case-sensitive. An empty
+            value counts as absent: the list holds items of all types.
+          schema:
+            $ref: "#/components/schemas/MediaType"
         - name: sort
           in: query
           description: >-

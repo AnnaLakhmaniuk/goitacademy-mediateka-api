@@ -35,6 +35,7 @@ function emptyAsAbsent<T extends z.ZodType>(schema: T) {
 
 export const listMediaQuerySchema = z.object({
   status: mediaStatusSchema.optional(),
+  type: emptyAsAbsent(mediaTypeSchema.optional()),
   sort: emptyAsAbsent(z.enum(["rating"]).optional()),
   // Used only with `sort`; without it the list stays newest first.
   order: emptyAsAbsent(z.enum(["asc", "desc"]).optional()),
@@ -47,6 +48,7 @@ export const mediaIdParamsSchema = z.object({
 });
 
 export type MediaStatusValue = z.infer<typeof mediaStatusSchema>;
+export type MediaTypeValue = z.infer<typeof mediaTypeSchema>;
 export type ListSortValue = NonNullable<ListMediaQuery["sort"]>;
 export type SortOrderValue = NonNullable<ListMediaQuery["order"]>;
 export type CreateMediaInput = z.infer<typeof createMediaSchema>;

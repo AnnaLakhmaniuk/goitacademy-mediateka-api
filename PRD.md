@@ -10,7 +10,7 @@ Mediateka is a REST API where a person keeps a personal list of books, movies, s
 
 - **Account**: register with email and password, log in, log out, see the current user. Login starts a session held in an httpOnly cookie.
 - **Media items**: create, read, update and delete own items. An item has a title, a type (book, movie, series, game), a status (planned, in progress, completed), an optional rating and a completion date.
-- **List**: own items, newest first or by rating, paginated, optionally filtered by status.
+- **List**: own items, newest first or by rating, paginated, optionally filtered by status and by type.
 
 ## Business rules
 
@@ -43,6 +43,6 @@ The product owner has not decided these. Keep the current behavior until they do
 3. When an item leaves `completed`, should its rating and completion date be cleared? Currently yes.
 4. Can a user have two items with the same title and type? Currently yes.
 5. Is 100 characters the right title limit?
-6. Does the list need filtering by type or search by title? Currently only a status filter. Sort order: decided, the list can be sorted by rating (rule 14).
+6. Does the list need search by title? Currently no. Decided: the list can be sorted by rating (rule 14) and filtered by one type per request.
 7. Should an unknown query parameter be ignored or rejected with 400? Currently ignored.
 8. Are account and session features needed: password change, account deletion, logout from all devices, a different session length?
