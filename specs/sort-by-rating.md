@@ -30,6 +30,8 @@ Done when:
 
 - Any change to the rating rules: a rating is an integer from 1 to 5, and only completed items have one (`PRD.md`, rules 3 and 4).
 - A decision on unknown query parameters (`PRD.md`, open question 7): they stay ignored.
+- Sort by other fields, such as title, completion date or type.
+- Sort by several fields in one request.
 
 ## Decisions
 
@@ -40,9 +42,8 @@ The user decided these on 2026-12-21:
 - An empty value (`?sort=`, `?order=`) counts as an absent parameter.
 - The response does not state which sort and direction were applied.
 - `PRD.md` records the answer in rule 14 and open question 6, in the same change as the code.
+- On 2026-12-22: sort by other fields and sort by several fields are out of scope.
 
 ## Open questions
 
-The user has not decided this:
-
-1. What else is out of scope? The user declined to list it. Candidates: sort by other fields (title, completion date, type), sort by several fields at once, filter by type (a separate roadmap task).
+None.

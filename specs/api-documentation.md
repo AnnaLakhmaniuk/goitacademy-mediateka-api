@@ -41,13 +41,17 @@ Done when:
 - Documentation in `production`.
 - API versioning.
 
+## Decisions
+
+The user decided these on 2026-12-22:
+
+- Current behavior on open `PRD.md` questions is described and marked as subject to change: "current behavior; may change: open question in PRD". Examples: an unknown query parameter is ignored; a completed item's rating cannot be removed without changing the status; duplicate titles are allowed.
+- When `NODE_ENV` is not set, the server runs as `development` and the docs are visible. Only `production` hides them.
+- Only the `POST /auth/login` example uses the demo user (`demo@example.com`). The `POST /auth/register` example uses another address (`new-user@example.com`), so "Try it out" does not answer 409.
+- Other paths under `/docs`: `/docs` redirects with 301 to `/docs/`, which serves the page. The page's own files (CSS, JS, icons) are served. Any other path, such as `/docs/anything`, answers 404 `{"message":"Route not found"}`.
+- The page works without internet access: the server serves every Swagger UI file itself, with no CDN.
+- No automated check compares `docs/openapi.yaml` with the real endpoints. The `CLAUDE.md` rule is enough.
+
 ## Open questions
 
-The user has not decided these:
-
-1. Should the description state current behavior on open PRD questions as fact, or mark it as subject to change? Examples: an unknown query parameter is ignored; a completed item's rating cannot be removed without changing the status; duplicate titles are allowed.
-2. When `NODE_ENV` is not set, the server runs as `development`. Should the docs be visible then?
-3. Should the request body examples use the demo user (`demo@example.com`) from the seed?
-4. What do other paths under `/docs` answer, such as `/docs/` with a trailing slash or `/docs/anything`?
-5. Should the page work without internet access?
-6. Should a check fail when `docs/openapi.yaml` and the real endpoints disagree, or is the `CLAUDE.md` rule enough?
+None.
