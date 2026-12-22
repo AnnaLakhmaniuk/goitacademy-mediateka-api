@@ -10,7 +10,7 @@ A client of the API learns every endpoint, its input, its responses and the rule
 
 Done when:
 
-1. `GET /docs` serves a Swagger UI page built from `docs/openapi.yaml`.
+1. `GET /docs/` serves a Swagger UI page built from `docs/openapi.yaml`. `GET /docs` redirects to it with 301.
 2. `GET /docs/openapi.yaml` serves the raw OpenAPI description.
 3. Both addresses answer without a session.
 4. In `development` and `test`, both addresses work. In `production`, both answer 404 `{"message":"Route not found"}`, the same as any unknown route.
